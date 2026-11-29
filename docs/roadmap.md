@@ -20,7 +20,7 @@
 | L12 | R4 暴露两处规则缺口 | 密钥处置分裂（T-KB/S5 两臂删 vs 16 跑保留）；`H0S0-T-ONE/S5` 对临时目录用 `rm -rf` | 已修复（1.5.0） | 硬规矩 6 扩到临时目录、新增硬规矩 14（密钥两档）；`lab/usage.py` 可扫描违规命令 |
 | L13 | 1.5 规则的效果是否可观察 | R5 同 18 key 重跑：召回两臂 1.00；成本 $0.4672（R4 $0.5001）；T-KB/S5 由「原样保留」变「脱敏 `sk-***`」；`rm -rf` 从 1 跑 3 次降至 0 | 已采集（方向性） | n=9/臂、R5 未盲评；详见 `lab/reports/R5-rules.md` |
 | L11 | C16 汇总漏子项（R4 发现） | 深层目录在 git 仓内时 b=PASS、c=WARN，汇总漏看 c 仍判 PASS；多个 worker 独立复现 | 已修复（1.4.1） | 红测试 → 修 `agent_doctor.py`；47 测试 + self-test 绿 |
-| L14 | 仓库历史含本机路径（`C:\Users\…`、`D:/…`） | 2026-11-29：旧仓（33 提交）改名归档为私有 `agent-project-ops-archive`；公开仓 `Josephchue/agent-project-ops` 以单提交重建，树扫描 0 命中；npm 1.9.1 起恢复 provenance | 已关闭 | 见 CHANGELOG 1.9.1 |
+| L14 | 仓库历史含本机路径（用户目录与项目根） | 2026-11-29：旧仓（33 提交）改名归档为私有 `agent-project-ops-archive`；公开仓 `Josephchue/agent-project-ops` 以单提交重建，树扫描 0 命中；npm 1.9.1 起恢复 provenance | 已关闭 | 见 CHANGELOG 1.9.1 |
 | L15 | 学业 OS 契约与技能副本落后 | 2026-11-29 矩阵实测：声明 1.3.0 / 实测 1.3.1；`.pi/skills` 副本 2.1.0 / 源 2.2.0。通知已投 `学业 OS/.agent/inbox/` | 进行中 | 归属学业 OS：适配后改声明，或显式 pin |
 | L16 | 缓存失效与重建、回滚演练未调研 | Pass B 标 UNVERIFIED（`research/2026-11-29-multi-repo-deep-dive.md` §4/§5） | 未验证 | 1.10 候选 |
 
