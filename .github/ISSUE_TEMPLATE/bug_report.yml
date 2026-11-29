@@ -1,0 +1,63 @@
+name: Bug 报告
+description: doctor 误判/漏判、脚本报错、安装失败
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。**不要贴真实密钥、真实名单或本机完整路径**；示例请用 `sk-test-…` 这类假值。
+        安全问题请走 [Security Advisory](https://github.com/Josephchue/agent-project-ops/security/advisories/new)，不要开公开 issue。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: "`VERSION` 或 `npm view agent-project-ops version` 的输出"
+      placeholder: 1.5.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影响面
+      options:
+        - doctor 检查项（C1/C3/C5/C6/C10/C15/C16/C17）
+        - 安装 / 脚本（check / install / status）
+        - SKILL 规则或模板
+        - 实验装置（lab/）
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 命令 + 输出（脱敏）；期望 vs 实际
+      placeholder: |
+        $ python skills/agent-project-ops/scripts/agent_doctor.py --root .
+        [PASS] C16 ...
+        期望：WARN（没有回滚手段）
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 最小复现
+      description: 文件树 + 命令即可；能附一段临时目录脚本最好
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 已用最新版本复现
+          required: true
+        - label: 已跑 `python -m unittest discover -s tests`（仓库内）
+          required: false
+        - label: 报告里没有真实密钥/个人信息
+          required: true

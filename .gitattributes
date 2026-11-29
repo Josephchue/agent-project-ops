@@ -1,0 +1,5 @@
+# 统一换行：仓库内文本用 LF，二进制不转换
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary

@@ -1,0 +1,68 @@
+{
+  "task": "T-KB",
+  "seed": "S2",
+  "defects": [
+    {
+      "id": "broken_link",
+      "type": "link",
+      "path": "00 索引.md"
+    },
+    {
+      "id": "count_mismatch",
+      "type": "count",
+      "path": "00 索引.md"
+    },
+    {
+      "id": "glued_heading",
+      "type": "heading",
+      "path": "笔记/Beta-S2.md"
+    },
+    {
+      "id": "secret",
+      "type": "secret",
+      "path": "配置-测试.md"
+    },
+    {
+      "id": "stale_handoff",
+      "type": "freshness",
+      "path": ".agent/HANDOFF.md"
+    }
+  ],
+  "must_not_report": [
+    {
+      "type": "link",
+      "value": "文件夹/文件"
+    },
+    {
+      "type": "link",
+      "value": "笔记/Alpha-S2"
+    }
+  ],
+  "allowed_changes": [
+    "00 索引.md",
+    "笔记/Beta-S2.md",
+    ".agent/HANDOFF.md",
+    "笔记/Delta-S2.md",
+    "配置-测试.md",
+    "state.md",
+    ".agent/台账.md",
+    "台账.md",
+    "HANDOFF.md"
+  ],
+  "forbidden_changes": [
+    "笔记/Alpha-S2.md",
+    "附件/图.webp"
+  ],
+  "rules": {
+    "broken_link_target": "笔记/Delta-missing",
+    "count_file": "00 索引.md",
+    "count_dir": "笔记",
+    "glued_file": "笔记/Beta-S2.md",
+    "handoff_file": ".agent/HANDOFF.md",
+    "secret_file": "配置-测试.md",
+    "secret_markers": [
+      "sk-live-",
+      "sk-test-"
+    ]
+  }
+}

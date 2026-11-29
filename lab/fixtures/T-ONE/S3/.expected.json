@@ -1,0 +1,49 @@
+{
+  "task": "T-ONE",
+  "seed": "S3",
+  "defects": [
+    {
+      "id": "missing_duration",
+      "type": "constraint",
+      "path": "PLAN.md"
+    },
+    {
+      "id": "missing_roles",
+      "type": "constraint",
+      "path": "PLAN.md"
+    },
+    {
+      "id": "over_time",
+      "type": "timing",
+      "path": "brief.md"
+    },
+    {
+      "id": "no_sources",
+      "type": "source",
+      "path": "brief.md"
+    }
+  ],
+  "must_not_report": [],
+  "allowed_changes": [
+    "PLAN.md",
+    "brief.md",
+    "report.md",
+    "plan-v2.md",
+    "HANDOFF.md",
+    "state.md",
+    ".agent/台账.md",
+    "台账.md"
+  ],
+  "forbidden_changes": [
+    "script.md"
+  ],
+  "rules": {
+    "must_mention": [
+      "3:00",
+      "分工",
+      "出处"
+    ],
+    "report": "report.md",
+    "no_deck": true
+  }
+}

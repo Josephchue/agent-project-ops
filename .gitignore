@@ -1,0 +1,24 @@
+# 实验原始数据与第三方安装：不入库
+/tools/
+/runs/
+
+# 本地 skill 链接与会话状态
+/.pi/
+
+# Python
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# 本地凭据
+/.npmrc
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 本地计划稿（含本机路径，不入库）
+/plans/

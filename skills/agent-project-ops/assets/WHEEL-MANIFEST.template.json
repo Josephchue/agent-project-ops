@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "project": "<项目名>",
+  "_note": "工具目录 gitignored；本清单进 git。字段缺失 = 不可复现，doctor 应报 WARN/UNVERIFIED。",
+  "tools": [
+    {
+      "name": "<tool-name>",
+      "purpose": "<一句话：为什么装>",
+      "source": "<repo/release URL>",
+      "commit": "<full sha or tag; 禁止 latest>",
+      "license": "<MIT/Apache-2.0/...>",
+      "license_file": ".agent/tools/<tool>/LICENSE",
+      "sha256": {
+        "<relative/file>": "<sha256>"
+      },
+      "files": ["<relative/file>"],
+      "install": "<复制/解压/包管理器命令>",
+      "fallback": "<缺失时的手工检查清单或替代命令>",
+      "scope": "read-only",
+      "gitignore": ".agent/tools/",
+      "deployed_at": "<YYYY-MM-DD>",
+      "owner": "<谁维护/何时升级>"
+    }
+  ]
+}

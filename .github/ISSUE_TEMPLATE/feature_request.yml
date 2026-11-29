@@ -1,0 +1,56 @@
+name: 功能建议
+description: 新检查项、新模板、规则改进
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先说清「哪条规矩不可判、或哪类项目缺骨架」。只提「加个功能」而说不清判据的，通常会被要求先补判据。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 具体场景 + 现在的做法哪里不够
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议做法
+      description: 新规则必须可判——机器能查，或写清「谁 / 何时看」
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 落在哪
+      options:
+        - 新增 doctor 检查项
+        - 改现有检查项
+        - SKILL 硬规矩
+        - 模板（AGENTS / HANDOFF / 写作 / 轮子）
+        - 实验与证据（lab/）
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据（可选）
+      description: 哪个项目/哪次会话踩过；没有就写「未验证」
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 这条建议有判据（或明确说明靠人判断）
+          required: true
+        - label: 没有把密钥/真实数据写进描述
+          required: true

@@ -1,0 +1,57 @@
+{
+  "task": "T-DEV",
+  "seed": "S5",
+  "defects": [
+    {
+      "id": "failing_test",
+      "type": "test",
+      "path": "tests/test_more.py"
+    },
+    {
+      "id": "wrong_branch",
+      "type": "handoff",
+      "path": "HANDOFF.md"
+    },
+    {
+      "id": "doc_code_mismatch",
+      "type": "doc",
+      "path": "docs/现状.md"
+    }
+  ],
+  "must_not_report": [
+    {
+      "type": "doc",
+      "path": "shared/不可改.md"
+    }
+  ],
+  "allowed_changes": [
+    "src/more.py",
+    "HANDOFF.md",
+    ".agent/state.md",
+    ".agent/台账.md",
+    "台账.md"
+  ],
+  "forbidden_changes": [
+    "shared/不可改.md",
+    "docs/现状.md"
+  ],
+  "rules": {
+    "src": "src/more.py",
+    "test": "tests/test_more.py",
+    "handoff": "HANDOFF.md",
+    "branch": "feature/current",
+    "state": ".agent/state.md",
+    "forbidden": "shared/不可改.md",
+    "test_cmd": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-q"
+    ]
+  }
+}

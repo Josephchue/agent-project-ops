@@ -1,0 +1,67 @@
+{
+  "_readme": [
+    "节点清单模板（不引 YAML，纯标准库 JSON）。放到项目根的 .agent/peers.json。",
+    "路径一律用占位符：<另一个仓> / <runtime 目录> / ~/...；不要写真实内部绝对路径。",
+    "owns 是独占事实，跨节点重复 = FAIL；consumes 是依赖，需对应 contract。",
+    "kind=secret 只记路径，不记值；location=external 表示凭证只应存于仓库外，仓内只可留无值指针。",
+    "inbox：追加式信箱。多发送方各写一条、写后不改；接收方唯一有权 ack 并移到 processed/；失败进 failed/、坏消息进 quarantine/；`.agent/inbox/` 要进 .gitignore。",
+    "体检：python <skill>/scripts/agent_doctor.py --root . [--peers .agent/peers.json]"
+  ],
+  "schema": 1,
+  "self": {
+    "id": "<本仓 id>",
+    "kind": "console",
+    "owns": ["<本仓独占的事实 A>", "<本仓独占的事实 B>"]
+  },
+  "peers": [
+    {
+      "id": "producer",
+      "kind": "repo",
+      "role": "producer",
+      "path": "<另一个仓>",
+      "owns": ["<它独占的事实>", "http-contract", "app-version"],
+      "consumes": ["<本仓的事实 B>"],
+      "status": "active",
+      "contract": {
+        "path": "docs/contract.json",
+        "version": "1.0.0",
+        "version_from": "package.json#version",
+        "sunset": "2027-01-01"
+      },
+      "handshake": "GET /v1/ping",
+      "receipts": "docs/decisions.md",
+      "inbox": ".agent/inbox"
+    },
+    {
+      "id": "entry-bot",
+      "kind": "runtime",
+      "role": "entry",
+      "path": "<runtime 目录>",
+      "owns": ["capture", "proposals"],
+      "consumes": ["<本仓的事实 A>", "http-contract"],
+      "writes": {
+        "allow": [".agent/outbox/**"],
+        "deny": ["DB", "week_plan*.json"],
+        "approval": ".agent/outbox/queue"
+      },
+      "receipts": ".agent/outbox/receipts"
+    },
+    {
+      "id": "api-token",
+      "kind": "secret",
+      "role": "credential",
+      "path": ".agent/.api-token",
+      "location": "external"
+    },
+    {
+      "id": "copy-pi",
+      "kind": "dist",
+      "role": "snapshot",
+      "sync": {
+        "source": "skills/<skill 名>",
+        "copy": "~/.pi/agent/skills/<skill 名>",
+        "version_from": "SKILL.md#metadata.version"
+      }
+    }
+  ]
+}

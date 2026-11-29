@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题（私下报告）
+    url: https://github.com/Josephchue/agent-project-ops/security/advisories/new
+    about: 不要开公开 issue；密钥、越权、安装器风险请走私密通道
+  - name: 安装与使用说明
+    url: https://github.com/Josephchue/agent-project-ops#安装
+    about: 先看 README 的安装段与 docs/entrypoints.md

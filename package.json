@@ -1,0 +1,39 @@
+{
+  "name": "agent-project-ops",
+  "version": "1.9.1",
+  "description": "给长期运行的 agent 项目一套可判定的规范骨架，外加一个只读体检器（Pi skill）。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Josephchue/agent-project-ops.git"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "skill",
+    "agents-md",
+    "handoff",
+    "doctor",
+    "agent-project"
+  ],
+  "files": [
+    "skills/",
+    "scripts/",
+    "docs/",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "VERSION",
+    "!**/__pycache__/",
+    "!**/*.pyc"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  },
+  "bin": {
+    "agent-doctor": "skills/agent-project-ops/scripts/agent_doctor.py"
+  }
+}
